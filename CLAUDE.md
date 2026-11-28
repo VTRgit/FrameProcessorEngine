@@ -20,15 +20,25 @@ change names, commit messages, branches, issues and PRs.
 Work in this repo is spec-driven, with OpenSpec (`brew install openspec`). **The spec comes before
 the code.**
 
-1. **Propose first.** Write the OpenSpec change in `openspec/changes/<id>-<slug>/`: `proposal.md`
-   (why, what changes, what does not), `tasks.md`, the spec deltas under `specs/` with the
-   acceptance written as scenarios, and `design.md` when there is a design decision to record.
-   Commit it on its own, before any code of the change.
+1. **Propose first, with OpenSpec's own commands.** OpenSpec is initialised in this repo
+   (`openspec/`, and its Claude Code commands in `.claude/commands/opsx/`). Create the change
+   with `/opsx:propose <id>-<slug>`; from a shell, `openspec new change <id>-<slug>`, then
+   `openspec status --change <name>` and `openspec instructions <artifact> --change <name>` for
+   each artifact. **Never make the change's folder or files by hand**: the commands apply the
+   repo's schema and the rules of `openspec/config.yaml`. The artifacts are `proposal.md` (why,
+   what changes, what does not), `design.md`, `tasks.md` and the spec deltas under `specs/`, with
+   the acceptance written as scenarios. `openspec validate <name>` must pass. Commit the
+   proposal on its own, before any code of the change.
 2. **Stop and ask** before implementing if the change is complex, touches a rule of this file or
    the product line, or changes what a user sees or hears.
-3. **Apply.** Implement the tasks, with tests that cover the scenarios. Tick the tasks and add to
-   the proposal what was found on applying it.
-4. **Archive** the change when it is done, so that `openspec/specs/` describes the repo as it is.
+3. **Apply** with `/opsx:apply`: implement the tasks, with tests that cover the scenarios. Tick
+   the tasks and add to the proposal what was found on applying it.
+4. **Archive** with `/opsx:archive` (`openspec archive <name>`) when the change is done, so that
+   `openspec/specs/` describes the repo as it is. A task that needs a device in the hand or the
+   owner's ear does not block the archive: it moves to `docs/owed-checks.md`.
+
+If `openspec list` finds no root here, or `.claude/commands/opsx/` is missing, the set-up is
+broken: `openspec init --tools claude` (and `openspec update` after upgrading the CLI).
 
 **The exception is a minor fix**, which does not need that much machinery: a typo, a comment, a
 one-line correction, a touch-up of docs or configuration, a dependency bump with no change of
